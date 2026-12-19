@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>ClearQuote checks</title></head>
+  <body>
+    <h1>Comparison logic checks</h1>
+    <pre id="results">Running…</pre>
+    <script type="module">
+      import { runComparisonTests } from "./compare.test.js";
+      const output = document.querySelector("#results");
+      try {
+        const results = runComparisonTests();
+        output.textContent = `PASS — ${results.length} checks\n${results.map((result) => `✓ ${result}`).join("\n")}`;
+        document.body.dataset.testStatus = "passed";
+      } catch (error) {
+        output.textContent = `FAIL — ${error.message}`;
+        document.body.dataset.testStatus = "failed";
+        throw error;
+      }
+    </script>
+  </body>
+</html>

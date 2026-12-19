@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>ClearQuote — Compare supplier quotes</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="ClearQuote home">
+          <span class="brand-mark" aria-hidden="true">cq</span>
+          <span>clearquote</span>
+        </a>
+        <div class="privacy-note"><span class="privacy-dot"></span> Your files stay on this device</div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SUPPLIER QUOTE REVIEW</div>
+          <h1>Make every quote<br /><span>make sense.</span></h1>
+          <p class="intro-copy">Bring the details together. Keep the original close.</p>
+        </section>
+
+        <section class="workspace" aria-label="Quote comparison workspace">
+          <div class="step-heading">
+            <div class="step-number">01</div>
+            <div>
+              <h2>Add supplier quotes</h2>
+              <p>Upload two or more text-based PDF quotes to get started.</p>
+            </div>
+          </div>
+
+          <label class="upload-zone" id="upload-zone" for="quote-files">
+            <input id="quote-files" type="file" accept="application/pdf,.pdf" multiple />
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15.5v3A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="upload-title">Drop quote PDFs here</span>
+            <span class="upload-subtitle">or <span class="text-link">browse files</span> · up to 20 MB each</span>
+          </label>
+
+          <div class="file-list" id="file-list" aria-live="polite"></div>
+          <div class="upload-error" id="upload-error" role="alert" hidden></div>
+
+          <div class="action-row">
+            <button class="button button-primary" id="compare-button" disabled>
+              Compare quotes <span aria-hidden="true">↗</span>
+            </button>
+            <button class="button button-quiet" id="sample-button">Try a sample comparison</button>
+          </div>
+        </section>
+
+        <section class="comparison-section" id="comparison-section" hidden>
+          <div class="comparison-top">
+            <div class="step-heading">
+              <div class="step-number">02</div>
+              <div>
+                <h2>Your comparison</h2>
+                <p>Normalized details side by side. Confirm anything flagged before deciding.</p>
+              </div>
+            </div>
+            <div class="review-count" id="review-count"></div>
+          </div>
+
+          <div class="review-banner" id="review-banner" hidden>
+            <span class="review-banner-icon" aria-hidden="true">!</span>
+            <div>
+              <strong>Human review recommended</strong>
+              <p id="review-summary"></p>
+            </div>
+          </div>
+
+          <div class="comparison-scroll">
+            <table class="comparison-table" id="comparison-table"></table>
+          </div>
+          <div class="exclusions-panel" id="exclusions-panel" hidden></div>
+          <p class="method-note">Matches and flags are based on extracted wording, not verified contract terms. Check the cited quote before making a decision.</p>
+        </section>
+
+        <section class="source-section" id="source-section" hidden aria-labelledby="source-heading">
+          <div class="source-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> ORIGINAL SOURCE</div>
+              <h2 id="source-heading">Quote text</h2>
+            </div>
+            <button class="close-source" id="close-source" type="button" aria-label="Close source text">×</button>
+          </div>
+          <div class="source-meta" id="source-meta"></div>
+          <div class="source-lines" id="source-lines" tabindex="-1"></div>
+        </section>
+      </main>
+
+      <footer>
+        <span>ClearQuote <span class="footer-dot">·</span> A clearer way to compare</span>
+        <span>PDF text is extracted locally in your browser</span>
+      </footer>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
