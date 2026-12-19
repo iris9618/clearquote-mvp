@@ -6,9 +6,10 @@
     <pre id="results">Running…</pre>
     <script type="module">
       import { runComparisonTests } from "./compare.test.js";
+      import { runExportTests } from "./export.test.js";
       const output = document.querySelector("#results");
       try {
-        const results = runComparisonTests();
+        const results = [...runComparisonTests(), ...await runExportTests()];
         output.textContent = `PASS — ${results.length} checks\n${results.map((result) => `✓ ${result}`).join("\n")}`;
         document.body.dataset.testStatus = "passed";
       } catch (error) {

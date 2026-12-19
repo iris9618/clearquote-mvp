@@ -72,6 +72,7 @@ h1 span { color: var(--green); }
 
 .comparison-section { margin-top: 35px; padding: 24px 25px 21px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 8px 24px #17261908; }
 .comparison-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.comparison-actions { display: flex; align-items: center; gap: 12px; }
 .review-count { color: #7c6b4c; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .review-banner { display: flex; align-items: flex-start; gap: 10px; margin-top: 19px; padding: 12px 14px; border: 1px solid #f1dfb8; border-radius: 8px; background: #fffaf0; color: #78561f; }
 .review-banner-icon { flex: 0 0 18px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #f6e5bb; font-size: 11px; font-weight: 700; }
@@ -126,7 +127,7 @@ footer { display: flex; justify-content: space-between; gap: 18px; padding: 23px
   .file-list { grid-template-columns: 1fr; }
   .comparison-section { padding: 20px 15px 17px; }
   .comparison-top { flex-direction: column; }
-  .review-count { margin-left: 43px; }
+  .comparison-actions { width: 100%; margin-left: 43px; justify-content: space-between; }
   .exclusions-panel { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 7px; }
 }

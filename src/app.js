@@ -1,4 +1,5 @@
 import { compareQuotes, formatAmount } from "./compare.js";
+import { buildComparisonExport, downloadComparisonJson } from "./export.js";
 
 const PDFJS_VERSION = "4.10.38";
 const PDFJS_URL = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.mjs`;
@@ -16,6 +17,7 @@ const elements = {
   sampleButton: document.querySelector("#sample-button"),
   comparisonSection: document.querySelector("#comparison-section"),
   comparisonTable: document.querySelector("#comparison-table"),
+  exportButton: document.querySelector("#export-button"),
   reviewCount: document.querySelector("#review-count"),
   reviewBanner: document.querySelector("#review-banner"),
   reviewSummary: document.querySelector("#review-summary"),
@@ -53,6 +55,7 @@ function renderFiles() {
     </div>
   `).join("");
   elements.compareButton.disabled = state.quotes.length < 2;
+  elements.exportButton.disabled = !state.result;
 }
 
 function groupPageLines(items) {
@@ -146,6 +149,7 @@ function flagMarkup(row) {
 }
 
 function renderComparison(result) {
+  elements.exportButton.disabled = !state.result;
   const supplierHeaders = result.quotes.map((quote) => `
     <th scope="col">
       <div class="supplier-heading"><span class="supplier-dot"></span><span title="${escapeHtml(quote.name)}">${escapeHtml(quote.name.replace(/\.pdf$/i, ""))}</span></div>
@@ -273,6 +277,10 @@ elements.fileList.addEventListener("click", (event) => {
   renderFiles();
 });
 elements.compareButton.addEventListener("click", runComparison);
+elements.exportButton.addEventListener("click", () => {
+  if (!state.result) return;
+  downloadComparisonJson(buildComparisonExport(state.result));
+});
 elements.sampleButton.addEventListener("click", loadSample);
 elements.comparisonTable.addEventListener("click", (event) => {
   const button = event.target.closest("[data-cite-quote]");
